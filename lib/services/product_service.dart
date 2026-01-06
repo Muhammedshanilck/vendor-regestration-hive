@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/product_model.dart';
 
 class ProductService {
-  // Using DummyJSON API - free public API for products
+ 
   static const String baseUrl = 'https://dummyjson.com/products';
 
   static Future<List<Product>> fetchProducts() async {

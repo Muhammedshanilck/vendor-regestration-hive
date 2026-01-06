@@ -260,6 +260,42 @@ class _ProfileScreenState
         title: const Text(
           'Profile',
         ),
+        actions: [
+          if (!_isEditing)
+            IconButton(
+              icon: const Icon(
+                Icons.edit_square,
+              ),
+              onPressed: () {
+                setState(
+                  () {
+                    _isEditing = true;
+                  },
+                );
+              },
+            )
+          else
+            IconButton(
+              icon: const Icon(
+                Icons.check,
+              ),
+              onPressed: _saveProfile,
+            ),
+          if (_isEditing)
+            IconButton(
+              icon: const Icon(
+                Icons.close,
+              ),
+              onPressed: () {
+                setState(
+                  () {
+                    _isEditing = false;
+                    _loadVendorData();
+                  },
+                );
+              },
+            ),
+        ],
       ),
       body: _isLoading
           ? const Center(
